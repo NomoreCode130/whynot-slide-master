@@ -11,6 +11,26 @@ Do not preload the main SVG skill for a direct-PPTX route. For a repository edit
 read the owner of the contract being changed; the main skill is authoritative only
 for the main SVG family and the shared SVG steps that explicitly invoke it.
 
+## Team WhyNot Fork Defaults (standing preference)
+
+This repository is the Team WhyNot distribution of slide-master. These defaults
+are the team's standing instructions and apply to every request in this repo
+unless the user says otherwise in the current conversation:
+
+- **Brand**: every new SVG-authored deck (main pipeline, topic research, strict
+  beautify) treats the brand workspace
+  `.claude/skills/ppt-master/templates/brands/whynot/` as if the user had
+  supplied it as an explicit Step 3 template path. Install it at Step 3 like any
+  explicit brand path (identity locked, page structure free). Skip it only when
+  the user names another brand/deck path or asks for no brand. Direct-PPTX
+  routes (template fill, native enhance) keep their source design.
+- **Python**: run repo scripts with the project venv — `.venv\Scripts\python.exe`
+  (Windows) or `.venv/bin/python` (macOS/Linux). If `.venv` is missing, tell the
+  user to run `setup_whynot.ps1` / `setup_whynot.sh` once (see README) instead
+  of installing packages globally. On Windows add `-X utf8` when output contains
+  Korean.
+- **Team members' names**: decks shared outside the team name people by role.
+
 ## Project Overview
 
 PPT Master is a presentation workflow package with SVG-authoring and direct-PPTX
@@ -40,8 +60,9 @@ re-architectable source. Do not load either full owner before that answer.
 
 ## Font Policy (install-local, standing preference)
 
-- Every SVG-authored deck uses **Pretendard** as the fixed font family — do not propose or pick other families unless the user explicitly asks in the current conversation. Hierarchy comes from weight/size, not family switching. Direct-PPTX routes preserve source fonts unless their selected owner says otherwise. Full contract: [`strategist.md §g` install-local font lock](.claude/skills/ppt-master/references/strategist.md).
-- Font files: [`.claude/skills/ppt-master/assets/fonts/Pretendard/`](.claude/skills/ppt-master/assets/fonts/Pretendard/) (SIL OFL). Export embeds the installed faces (`--no-embed-fonts` skips), but machines that edit or present the deck still need Pretendard installed.
+- **Team WhyNot decks** (the default here — see Team WhyNot Fork Defaults) use the brand guideline's three families and nothing else: **Pretendard** (Korean titles/body; weight cuts `"Pretendard ExtraBold"` / `"Pretendard SemiBold"`), **Space Grotesk** (English titles, short Latin labels, section names), **IBM Plex Mono** (rare accent: log numbers, codes, page numbers, folder names). The whynot brand spec §III declares the stacks; lock them as a template-declared skin (single plan, no alternative families). Do not propose other families unless the user explicitly asks in the current conversation.
+- Decks without the whynot brand (the user opted out or named another brand) fall back to the upstream rule: **Pretendard** as the fixed family, hierarchy from weight/size. Direct-PPTX routes preserve source fonts unless their selected owner says otherwise. Full contract: [`strategist.md §g` install-local font lock](.claude/skills/ppt-master/references/strategist.md).
+- Font files: [`.claude/skills/ppt-master/assets/fonts/`](.claude/skills/ppt-master/assets/fonts/) — `Pretendard/` (OTF), `Pretendard-TTF/`, `SpaceGrotesk/`, `IBMPlexMono/` (all SIL OFL). `setup_whynot.ps1` / `.sh` installs the TTFs per-user. Export embeds the installed Pretendard / Space Grotesk / IBM Plex Mono TTF faces (`--no-embed-fonts` skips), but machines that edit or present the deck still need them installed.
 
 ## Required Conventions
 

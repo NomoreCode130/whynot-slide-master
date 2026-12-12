@@ -74,6 +74,8 @@ following Codex enforcement remains mandatory for that route only:
   workflow, but never enter it without explicit user approval.
 
 Direct-PPTX routes use only their own native validation loops and preserve their
-source fonts. Pretendard applies to SVG-authoring routes. `docs/rules/` style
+source fonts. On SVG-authoring routes the Team WhyNot brand and its three
+fonts apply by default (CLAUDE.md "Team WhyNot Fork Defaults"); Pretendard
+alone applies only when the user opts out of the brand. `docs/rules/` style
 rules, Markdown language consistency, and the workflow-package boundary remain
 standing repository conventions from [`CLAUDE.md`](CLAUDE.md).

@@ -1,0 +1,90 @@
+{
+  "brand_id": "whynot",
+  "colors": {
+    "primary": {
+      "hex": "#101211",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf 색상 장 'Obsidian #101211'",
+      "usage": "Obsidian — 기본 어두운색. 어두운 바탕(표지·섹션), 밝은 바탕 위 제목·본문"
+    },
+    "secondary": {
+      "hex": "#252A27",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf 색상 장 'Basalt #252A27'",
+      "usage": "Basalt — 보조 어두운색. 어두운 구획, 표 머리글과 패널"
+    },
+    "accent": {
+      "hex": "#C9DD3B",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf 색상 장 'Signal #C9DD3B'",
+      "usage": "Signal — 화면의 약 5~10% 강조. 작은 표시·구분선·핵심 수치 배경. 밝은 바탕에서는 어두운 글자가 올라가는 면이나 작은 표시로만, 글자색 금지"
+    },
+    "text": {
+      "hex": "#101211",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf '밝은 배경에는 Obsidian 글자'",
+      "usage": "밝은 바탕 본문. 어두운 바탕 본문은 Mineral #E9EBE3"
+    },
+    "bg": {
+      "hex": "#E9EBE3",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf 색상 장 'Mineral #E9EBE3'",
+      "usage": "Mineral — 기본 밝은색. 밝은 문서 바탕, 어두운 바탕 위 본문. 인쇄용은 흰색 #FFFFFF 허용"
+    }
+  },
+  "neutrals": [
+    {
+      "role": "limestone",
+      "hex": "#A8B0A9",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf 색상 장 'Limestone #A8B0A9'",
+      "usage": "보조 중립색. 어두운 바탕 위 보조 글자, 경계선"
+    },
+    {
+      "role": "paper_white",
+      "hex": "#FFFFFF",
+      "provenance": "fact",
+      "source": "references/design_guidelines_v1.0.pdf '인쇄용 흰색(#FFFFFF)'",
+      "usage": "인쇄용 바탕, 밝은 바탕 위 패널"
+    },
+    {
+      "role": "text_secondary_on_light",
+      "hex": "#4B524D",
+      "provenance": "user",
+      "source": "2026-11-30 드라이브 발표 제작 시 Limestone을 밝은 바탕 대비 4.5:1 이상으로 어둡게 파생 · 2026-12-12 채팅 확인",
+      "usage": "밝은 바탕 위 캡션·설명 글자 (가이드라인 원본 색 아님)"
+    },
+    {
+      "role": "hairline",
+      "hex": "#CDD1C9",
+      "provenance": "user",
+      "source": "2026-11-30 드라이브 발표 제작 시 파생 · 2026-12-12 채팅 확인",
+      "usage": "밝은 바탕의 표 행 구분선·격자 (가이드라인 원본 색 아님)"
+    }
+  ],
+  "chart_series": [
+    {
+      "role": "series_1",
+      "hex": "#101211",
+      "provenance": "user",
+      "source": "가이드라인 중립색 기본 원칙에서 파생 · 2026-12-12 채팅 확인",
+      "usage": "첫 번째 계열"
+    },
+    {
+      "role": "series_2",
+      "hex": "#A8B0A9",
+      "provenance": "user",
+      "source": "가이드라인 중립색 기본 원칙에서 파생 · 2026-12-12 채팅 확인",
+      "usage": "두 번째 계열"
+    },
+    {
+      "role": "highlight",
+      "hex": "#C9DD3B",
+      "provenance": "user",
+      "source": "Signal 강조 규칙에서 파생 · 2026-12-12 채팅 확인",
+      "usage": "강조할 한 계열·한 막대만"
+    }
+  ],
+  "status": [],
+  "notes": "가이드라인 원본 팔레트는 Signal·Obsidian·Basalt·Limestone·Mineral 5색. text_secondary_on_light·hairline·chart_series는 발표 제작용 파생값(user)으로 원본 팔레트와 구분. 상태(성공·경고)는 색만으로 구분하지 않고 글자·기호를 함께 쓰며, 안전 관련 색은 공식 안전 의미를 우선."
+}

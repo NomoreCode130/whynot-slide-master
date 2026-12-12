@@ -22,5 +22,9 @@
   "naver": {
     "summary": "NAVER corporate identity — IR/실적발표, 재무 보고, 네이버 관련 기업·서비스 자료",
     "primary_color": "#03C75A"
+  },
+  "whynot": {
+    "summary": "Team WhyNot 아웃도어 탐사팀 아이덴티티 — 활동 브리핑·운영 안내·세미나 발표, Obsidian·Mineral 중립색 + Signal 단일 강조, Technical Exploration × Technical Minimalism",
+    "primary_color": "#101211"
   }
 }

@@ -1,5 +1,15 @@
 # Bundled Fonts
 
+## Team WhyNot set (default in this fork)
+
+| Folder | Family | Version | License | Role |
+|---|---|---|---|---|
+| `Pretendard-TTF/` | Pretendard (Light / Regular / Medium / SemiBold / Bold / ExtraBold) | 1.3.9 | SIL OFL 1.1 (`LICENSE.txt`) | Korean titles + body; TTF build so PPTX export can embed it |
+| `SpaceGrotesk/` | Space Grotesk (Light / Regular / Medium / Bold) | 2.0.0 ([floriankarsten/space-grotesk](https://github.com/floriankarsten/space-grotesk)) | SIL OFL 1.1 (`OFL.txt`) | English titles, short Latin labels |
+| `IBMPlexMono/` | IBM Plex Mono (Regular / Medium / SemiBold) | 2.5.0 ([IBM/plex](https://github.com/IBM/plex)) | SIL OFL 1.1 (`LICENSE.txt`) | Rare accent: log numbers, codes, page numbers |
+
+`setup_whynot.ps1` (Windows) and `setup_whynot.sh` (macOS/Linux) at the repository root install these TTFs for the current user. `scripts/svg_to_pptx/pptx_package/fonts.py` (`EMBED_FAMILIES`) embeds all three families into exported PPTX files. Unmodified redistribution with the license files is permitted by the OFL.
+
 ## Pretendard (locked deck font on this install)
 
 [Pretendard](https://github.com/orioncactus/pretendard) v1.3.9 — SIL Open Font License 1.1

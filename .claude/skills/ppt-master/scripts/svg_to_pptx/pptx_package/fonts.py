@@ -13,8 +13,15 @@ import struct
 import sys
 from pathlib import Path
 
-# ponytail: the Font Policy family only; widen when another family must travel.
+# Families that travel inside the PPTX: typeface-name prefix -> installed TTF
+# filename glob. Pretendard is the Font Policy family; Space Grotesk and
+# IBM Plex Mono are the Team WhyNot brand Latin / mono accents (SIL OFL).
 EMBED_FAMILY_PREFIX = 'Pretendard'
+EMBED_FAMILIES = {
+    'Pretendard': 'Pretendard*.ttf',
+    'Space Grotesk': 'SpaceGrotesk*.ttf',
+    'IBM Plex Mono': 'IBMPlexMono*.ttf',
+}
 FONT_REL_TYPE = (
     'http://schemas.openxmlformats.org/officeDocument/2006/relationships/font'
 )
@@ -65,16 +72,18 @@ def _names(data: bytes, name_offset: int) -> dict[int, str]:
     return names
 
 
-def find_faces(prefix: str = EMBED_FAMILY_PREFIX) -> dict[tuple[str, str], Path]:
+def find_faces(prefix: str | None = None) -> dict[tuple[str, str], Path]:
     """(family, subfamily) -> installed TrueType file, e.g. ('Pretendard', 'Bold').
 
     Family and subfamily are name IDs 1 and 2 — the names PowerPoint uses, so
     'Pretendard SemiBold' is its own family with a 'Regular' face. The user
     font folder wins over the system folder.
     """
+    globs = [f'{prefix}*.ttf'] if prefix else list(EMBED_FAMILIES.values())
     faces: dict[tuple[str, str], Path] = {}
     for font_dir in _font_dirs():
-        for path in sorted(font_dir.rglob(f'{prefix}*.ttf')):
+        paths = sorted({p for pattern in globs for p in font_dir.rglob(pattern)})
+        for path in paths:
             try:
                 data = path.read_bytes()
                 if data[:4] not in _TRUETYPE_TAGS:
@@ -105,7 +114,7 @@ def select_faces(ppt_dir: Path) -> tuple[list[tuple[str, dict[str, Path]]], list
     Bold face when the deck has any bold run.
     """
     typefaces, bold = used_typefaces(ppt_dir)
-    wanted = sorted(t for t in typefaces if t.startswith(EMBED_FAMILY_PREFIX))
+    wanted = sorted(t for t in typefaces if t.startswith(tuple(EMBED_FAMILIES)))
     if not wanted:
         return [], []
     faces = find_faces()

@@ -3294,6 +3294,9 @@ def _relax_output_permissions(output_path: Path) -> list[str]:
             ['icacls', str(output_path), '/grant', '*S-1-5-32-545:R'],
             capture_output=True,
             text=True,
+            # icacls prints in the console OEM code page (e.g. cp949); under
+            # `python -X utf8` a strict decode crashes the reader thread.
+            errors='replace',
             check=False,
         )
     except OSError as exc:

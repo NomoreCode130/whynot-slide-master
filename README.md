@@ -1,3 +1,70 @@
+# Team WhyNot Slide Master
+
+AI에게 자료를 주면 **Team WhyNot 디자인 가이드라인이 적용된, PowerPoint에서 바로 고칠 수 있는 PPT**를 만들어 주는 팀 배포판입니다. [byungjunjang/slide-master](https://github.com/byungjunjang/slide-master)(MIT)를 포크해 팀 브랜드·서체·설치 스크립트를 넣었습니다.
+
+| 들어 있는 것 | 내용 |
+|---|---|
+| 팀 브랜드 | 색(Obsidian · Basalt · Signal · Limestone · Mineral), 로고, 문체 규칙 — [`templates/brands/whynot/`](.claude/skills/ppt-master/templates/brands/whynot/templates/design_spec.md) |
+| 서체 3종 | Pretendard · Space Grotesk · IBM Plex Mono (모두 SIL OFL), 설치 스크립트가 자동 설치, PPTX에 자동 내장 |
+| 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경 |
+| 기본 동작 | 이 저장소에서 PPT를 만들면 별도 지시 없이 Team WhyNot 브랜드가 적용됩니다 ([CLAUDE.md](CLAUDE.md)) |
+
+### 1. 처음 한 번 설치 (약 5~10분)
+
+준비물: [Python 3.10+](https://www.python.org/downloads/) (설치할 때 "Add python.exe to PATH" 체크), [Git](https://git-scm.com/downloads), AI 코딩 도구 하나 — [Claude Code](https://claude.ai/code)(권장) 또는 Codex
+
+**Windows** — PowerShell에서:
+
+```powershell
+git clone https://github.com/NomoreCode130/whynot-slide-master.git
+cd whynot-slide-master
+powershell -ExecutionPolicy Bypass -File .\setup_whynot.ps1
+```
+
+**macOS / Linux** — 터미널에서:
+
+```bash
+git clone https://github.com/NomoreCode130/whynot-slide-master.git
+cd whynot-slide-master
+bash setup_whynot.sh
+```
+
+스크립트가 파이썬 가상환경(`.venv`)과 패키지, 서체 3종(현재 사용자 계정에만, 관리자 권한 불필요)을 설치하고 환경 점검까지 합니다. 마지막에 `[preflight] PASS`가 나오면 끝입니다. PowerPoint가 켜져 있었다면 한 번 껐다 켜세요.
+
+### 2. PPT 만들기
+
+1. `whynot-slide-master` 폴더를 Claude Code(또는 Codex)에서 엽니다.
+2. 원자료(PDF · Word · PPT · 메모 등)를 `projects/` 폴더에 넣습니다. 이 폴더 내용은 Git에 올라가지 않습니다.
+3. 채팅으로 말합니다. 예:
+   - "projects/에 넣은 동굴 탐사 계획서로 팀원 브리핑 PPT 10장 만들어줘"
+   - "이번 정기총회 안건 정리해서 발표 자료 만들어줘" (자료가 없으면 AI가 내용을 물어보거나 조사합니다)
+   - "이 PPT 내용 순서는 그대로 두고 팀 디자인으로 다시 만들어줘"
+4. AI가 색·장수·서체 등 방향을 한 번 확인한 뒤 진행합니다. 결과는 `projects/<프로젝트>/exports/*.pptx`에 생깁니다.
+5. 고칠 부분은 계속 채팅으로 — "4페이지 표를 두 개로 나눠줘", "표지 문구 바꿔줘".
+
+### 3. 알아두면 좋은 것
+
+- **로고**는 표지나 마무리 장에 한 번만, 흰 바탕을 포함한 원본 그대로 씁니다. 재색상·변형은 팀 동의 전까지 금지입니다.
+- **Signal(형광 연두)** 은 화면의 5~10%만, 밝은 바탕에서는 글자색으로 쓰지 않습니다.
+- **실명**: 팀 밖으로 공유하는 자료는 사람 이름 대신 역할명을 씁니다.
+- **다른 PC에서 발표**할 때는 그 PC에도 서체 3종을 설치하세요(`assets/fonts/`의 TTF를 우클릭 → 설치). PPTX에 내장돼 있어 글자 모양은 유지되지만, 줄바꿈이 달라질 수 있습니다.
+- 브랜드 원본 규칙: [Design Guidelines v1.0](docs/whynot/design_guidelines_v1.0.pdf) · [아이콘 사용 가이드](docs/whynot/icon-usage-guide.html) · [브랜드 등록 양식](docs/whynot/forms/)
+- 아이콘·로고·그래픽은 Team WhyNot 자산입니다. 팀 자료에 자유롭게 쓰되, 원본 묶음을 다른 곳에 재배포하려면 팀과 상의하세요 ([LICENSE 안내](NOTICE-WHYNOT.md)).
+
+### 4. 업데이트
+
+```powershell
+git pull
+powershell -ExecutionPolicy Bypass -File .\setup_whynot.ps1
+```
+
+문제가 생기면 이 저장소의 Issues에 남기거나, AI에게 "preflight 돌려서 환경 문제 확인해줘"라고 요청하세요.
+
+---
+
+<details>
+<summary><b>원본 slide-master 안내 (펼치기)</b></summary>
+
 # Slide Master — 문서를 넣으면, PowerPoint에서 진짜 편집되는 PPT가 나옵니다
 
 [![Output](https://img.shields.io/badge/output-native%20PPTX%20(DrawingML)-217346)](#faq)
@@ -237,3 +304,5 @@ sources/회사표준템플릿.pptx 디자인 그대로 쓰고,
 
 - [`.claude/skills/codex-image/`](.claude/skills/codex-image/) — [wjb127/codex-image](https://github.com/wjb127/codex-image) 기반 (MIT, Copyright © wjb127)
 - [`.claude/skills/diagram-design/`](.claude/skills/diagram-design/) — [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) 기반 (MIT, Copyright © Cathryn Lavery)
+
+</details>

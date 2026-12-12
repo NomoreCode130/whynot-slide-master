@@ -149,7 +149,7 @@ def _cache_put(cache: dict, lock: threading.Lock, path: str, mtime: float, value
 # Lock / liveness helpers are shared with confirm_ui via server_common.
 
 
-def _inline_icons(content: str) -> tuple[str, list[dict]]:
+def _inline_icons(content: str, project_icons_dir: Path | None = None) -> tuple[str, list[dict]]:
     """Replace <use data-icon="..."/> with rendered <g> for browser preview.
 
     Returns (rewritten_content, warnings). Each warning is
@@ -170,7 +170,11 @@ def _inline_icons(content: str) -> tuple[str, list[dict]]:
             if not icon_name:
                 warnings.append({'icon': '', 'reason': 'missing data-icon attribute'})
                 continue
-            icon_path, _ = resolve_icon_path(icon_name, _ICONS_DIR)
+            # Project-first like export: <project>/icons/<lib>/ then the global library.
+            if project_icons_dir is not None and project_icons_dir.is_dir():
+                icon_path, _ = resolve_icon_path(icon_name, project_icons_dir, _ICONS_DIR)
+            else:
+                icon_path, _ = resolve_icon_path(icon_name, _ICONS_DIR)
             color = str(attrs.get('fill', '#000000'))
             elements, style, base_size = extract_paths_from_icon(icon_path, color)
         except Exception as exc:
@@ -935,7 +939,8 @@ def create_app(
                         tag = tag.split('}', 1)[1]
                     id_to_tag[eid] = tag
             content = ET.tostring(root, encoding='unicode', xml_declaration=False)
-            content, warnings = _inline_icons(content)
+            content, warnings = _inline_icons(
+                content, Path(app.config['PROJECT_PATH']) / 'icons')
             if not pending_edits:
                 _cache_put(
                     _SLIDE_CACHE, _SLIDE_CACHE_LOCK, path_str, mtime,
