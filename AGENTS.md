@@ -1,5 +1,27 @@
 # AGENTS.md — Codex execution rules for slide-master
 
+> **Team WhyNot fork — also read by Google Antigravity (Gemini).** Before any
+> presentation work, read [`CLAUDE.md`](CLAUDE.md) in full — it holds the
+> standing team defaults this file depends on. In short:
+>
+> - Every new SVG-authored deck applies the brand workspace
+>   `.claude/skills/ppt-master/templates/brands/whynot/` as an explicit Step 3
+>   brand path (skip only if the user opts out or names another brand).
+> - Fonts: Pretendard (Korean titles/body) + Space Grotesk (short English
+>   labels) + IBM Plex Mono (rare accents) — the brand spec §III stacks.
+> - Run repo scripts with the project venv: `.venv\Scripts\python.exe`
+>   (Windows) / `.venv/bin/python` (macOS/Linux). Never `python3` / global pip.
+>   If `.venv` is missing, ask the user to run `setup_whynot.ps1` /
+>   `setup_whynot.sh` once.
+> - Decks shared outside the team name people by role, not by name.
+> - Skills: Antigravity discovers `.agents/skills/` (a copy of the generated
+>   `.codex/skills/` stubs); the canonical skill content is `.claude/skills/`.
+>   After re-running `sync_codex_stubs.py`, copy `.codex/skills/` to
+>   `.agents/skills/` again.
+> - Background servers: the confirm page and live preview are optional. If a
+>   `--daemon` launch fails, confirm design choices in chat and skip the
+>   preview instead of troubleshooting it.
+
 This repo is **dual-host**: Claude Code and Codex. [`CLAUDE.md`](CLAUDE.md) owns
 standing repository conventions. Route selection belongs to
 [`.claude/skills/ppt-master/workflows/routing.md`](.claude/skills/ppt-master/workflows/routing.md).

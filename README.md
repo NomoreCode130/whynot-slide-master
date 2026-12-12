@@ -9,6 +9,26 @@ AI에게 자료를 주면 **Team WhyNot 디자인 가이드라인이 적용된, 
 | 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경, 손으로 넣을 원본 아이콘 묶음(SVG·PNG × 3색) |
 | 기본 동작 | 이 저장소에서 PPT를 만들면 별도 지시 없이 Team WhyNot 브랜드가 적용됩니다 ([CLAUDE.md](CLAUDE.md)) |
 
+### Antigravity로 쓰기 (가장 쉬운 방법)
+
+[Google Antigravity](https://antigravity.google/)에서 그대로 쓸 수 있습니다. Antigravity가 이 저장소의 `AGENTS.md`와 `.agents/skills/`를 자동으로 읽어서 팀 브랜드 규칙을 따릅니다.
+
+**처음 한 번**
+1. [Python](https://www.python.org/downloads/)을 설치합니다. 설치 첫 화면에서 **"Add python.exe to PATH"를 꼭 체크**하세요.
+2. 이 페이지 위쪽 초록색 **Code → Download ZIP**으로 내려받아 압축을 풉니다. (Git을 쓸 줄 알면 `git clone`도 됩니다.)
+3. Antigravity를 열고 **File → Open Folder**로 압축 푼 `whynot-slide-master` 폴더를 엽니다.
+4. 에이전트 채팅창에 이렇게 입력합니다. 명령 실행 허락을 물으면 **허용(Accept)** 을 누르세요.
+   > setup_whynot.ps1 실행해서 설치해줘 (Mac이면 setup_whynot.sh)
+5. 마지막에 `[preflight] PASS`가 나오면 설치 끝입니다.
+
+**PPT 만들 때마다**
+1. 원자료(PDF·Word·PPT·메모)를 `projects/` 폴더에 넣습니다.
+2. 채팅창에 원하는 걸 말합니다. 예: "projects/에 넣은 동굴 탐사 계획서로 팀원 브리핑 PPT 10장 만들어줘"
+3. 에이전트가 장수·색·구성을 한 번 물어보면 답하고, 끝나면 `projects/<프로젝트>/exports/` 안의 `.pptx`를 열어 확인합니다.
+4. 고칠 점은 계속 채팅으로: "3페이지 글자 줄여줘", "표지 제목 바꿔줘"
+
+> 팁: 에이전트가 브라우저 확인 페이지나 미리보기 서버를 띄우다 막히면 "채팅으로 확인할게, 미리보기는 건너뛰어"라고 말하세요. 모델은 Antigravity에서 고를 수 있는 가장 성능 좋은 모델을 권장합니다.
+
 ### 1. 처음 한 번 설치 (약 5~10분)
 
 준비물: [Python 3.10+](https://www.python.org/downloads/) (설치할 때 "Add python.exe to PATH" 체크), [Git](https://git-scm.com/downloads), AI 코딩 도구 하나 — [Claude Code](https://claude.ai/code)(권장) 또는 Codex
