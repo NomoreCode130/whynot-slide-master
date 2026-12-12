@@ -6,7 +6,7 @@ AI에게 자료를 주면 **Team WhyNot 디자인 가이드라인이 적용된, 
 |---|---|
 | 팀 브랜드 | 색(Obsidian · Basalt · Signal · Limestone · Mineral), 로고, 문체 규칙 — [`templates/brands/whynot/`](.claude/skills/ppt-master/templates/brands/whynot/templates/design_spec.md) |
 | 서체 3종 | Pretendard · Space Grotesk · IBM Plex Mono (모두 SIL OFL), 설치 스크립트가 자동 설치, PPTX에 자동 내장 |
-| 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경 |
+| 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경, 손으로 넣을 원본 아이콘 묶음(SVG·PNG × 3색) |
 | 기본 동작 | 이 저장소에서 PPT를 만들면 별도 지시 없이 Team WhyNot 브랜드가 적용됩니다 ([CLAUDE.md](CLAUDE.md)) |
 
 ### 1. 처음 한 번 설치 (약 5~10분)
@@ -48,7 +48,9 @@ bash setup_whynot.sh
 - **Signal(형광 연두)** 은 화면의 5~10%만, 밝은 바탕에서는 글자색으로 쓰지 않습니다.
 - **실명**: 팀 밖으로 공유하는 자료는 사람 이름 대신 역할명을 씁니다.
 - **다른 PC에서 발표**할 때는 그 PC에도 서체 3종을 설치하세요(`assets/fonts/`의 TTF를 우클릭 → 설치). PPTX에 내장돼 있어 글자 모양은 유지되지만, 줄바꿈이 달라질 수 있습니다.
-- 브랜드 원본 규칙: [Design Guidelines v1.0](docs/whynot/design_guidelines_v1.0.pdf) · [아이콘 사용 가이드](docs/whynot/icon-usage-guide.html) · [브랜드 등록 양식](docs/whynot/forms/)
+- **PowerPoint·Google Slides에 직접 넣을 아이콘**은 [`docs/whynot/icon-pack/`](docs/whynot/icon-pack/)에 있습니다. 바탕에 맞춰 `light`(밝은 바탕) · `dark`(어두운 바탕) · `signal`(어두운 바탕 강조) 폴더를 고르고, PowerPoint는 `svg/`, Google Slides는 `png/`(512px)를 끌어다 놓으세요. 이름과 뜻은 [아이콘 사용 가이드](docs/whynot/icon-usage-guide.html) 참고. (`templates/brands/whynot/icons/`의 아이콘은 AI 작업용이라 색이 비어 있습니다.)
+- 등고선 같은 시그니처 그래픽을 직접 넣을 때는 [`templates/brands/whynot/images/`](.claude/skills/ppt-master/templates/brands/whynot/images/)의 `WN_<번호>_<이름>_<dark|light|signal>` 파일을 바탕색에 맞춰 쓰세요(투명 1920×1080).
+- 브랜드 원본 규칙: [Design Guidelines v1.0](docs/whynot/design_guidelines_v1.0.pdf) ([DOCX 편집본](docs/whynot/design_guidelines_v1.0.docx)) · [아이콘 사용 가이드](docs/whynot/icon-usage-guide.html) · [브랜드 등록 양식](docs/whynot/forms/)
 - 아이콘·로고·그래픽은 Team WhyNot 자산입니다. 팀 자료에 자유롭게 쓰되, 원본 묶음을 다른 곳에 재배포하려면 팀과 상의하세요 ([LICENSE 안내](NOTICE-WHYNOT.md)).
 
 ### 4. 업데이트
