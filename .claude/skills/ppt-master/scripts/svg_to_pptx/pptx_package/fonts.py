@@ -2,7 +2,8 @@
 
 PowerPoint stores embedded fonts as EOT parts (`ppt/fonts/fontN.fntdata`).
 Only TrueType outlines can go in: the bundled `assets/fonts/` OTF (CFF) files
-cannot, so the faces come from the TTF files installed on this machine.
+cannot, so the faces come from the TTF files installed on this machine, or
+failing that from the bundled TTF folders (e.g. `assets/fonts/SpaceGrotesk/`).
 """
 
 from __future__ import annotations
@@ -46,6 +47,10 @@ def _font_dirs() -> list[Path]:
     else:
         dirs = [home / '.local' / 'share' / 'fonts', home / '.fonts',
                 Path('/usr/local/share/fonts'), Path('/usr/share/fonts')]
+    # Last resort: TTFs bundled in the skill's assets/fonts/, so a family can
+    # embed without being installed system-wide (e.g. Space Grotesk clashes
+    # with Adobe Fonts when installed). Installed faces still win.
+    dirs.append(Path(__file__).resolve().parents[3] / 'assets' / 'fonts')
     return [d for d in dirs if d.is_dir()]
 
 
