@@ -8,7 +8,7 @@
 | `SpaceGrotesk/` | Space Grotesk (Light / Regular / Medium / Bold) | 2.0.0 ([floriankarsten/space-grotesk](https://github.com/floriankarsten/space-grotesk)) | SIL OFL 1.1 (`OFL.txt`) | English titles, short Latin labels |
 | `IBMPlexMono/` | IBM Plex Mono (Regular / Medium / SemiBold) | 2.5.0 ([IBM/plex](https://github.com/IBM/plex)) | SIL OFL 1.1 (`LICENSE.txt`) | Rare accent: log numbers, codes, page numbers |
 
-`setup_whynot.ps1` (Windows) and `setup_whynot.sh` (macOS/Linux) at the repository root install these TTFs for the current user. `scripts/svg_to_pptx/pptx_package/fonts.py` (`EMBED_FAMILIES`) embeds all three families into exported PPTX files. Unmodified redistribution with the license files is permitted by the OFL.
+`setup_whynot.ps1` (Windows) and `setup_whynot.sh` (macOS/Linux) at the repository root install these TTFs for the current user, except Space Grotesk (skipped by default because an installed copy can clash with Adobe Fonts; `-WithSpaceGrotesk` / `--with-space-grotesk` installs it). `scripts/svg_to_pptx/pptx_package/fonts.py` (`EMBED_FAMILIES`) embeds all three families into exported PPTX files, taking installed faces first and falling back to these folders. Unmodified redistribution with the license files is permitted by the OFL.
 
 ## Pretendard (locked deck font on this install)
 

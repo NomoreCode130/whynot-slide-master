@@ -3,16 +3,20 @@
 # Usage (PowerShell, in the repository folder):
 #   powershell -ExecutionPolicy Bypass -File .\setup_whynot.ps1
 #   powershell -ExecutionPolicy Bypass -File .\setup_whynot.ps1 -WithPlaywright
+#   powershell -ExecutionPolicy Bypass -File .\setup_whynot.ps1 -WithSpaceGrotesk
 #
 # What it does:
 #   1. Finds Python 3.10+ (py launcher, python, python3)
 #   2. Creates .venv and installs requirements.txt
 #   3. Installs the Team WhyNot fonts for the current user (no admin rights):
-#      Pretendard (TTF), Space Grotesk, IBM Plex Mono
+#      Pretendard (TTF) and IBM Plex Mono. Space Grotesk is skipped by default
+#      (an installed copy can clash with Adobe Fonts); PPTX export still embeds
+#      it from assets/fonts/. Pass -WithSpaceGrotesk to install it as well.
 #   4. Runs the environment preflight check
 
 param(
-    [switch]$WithPlaywright
+    [switch]$WithPlaywright,
+    [switch]$WithSpaceGrotesk
 )
 
 $ErrorActionPreference = 'Stop'
@@ -75,7 +79,12 @@ if ($WithPlaywright) {
 # --- 3. Fonts (per-user, no admin) ----------------------------------------
 Write-Step 'Installing Team WhyNot fonts for the current user'
 $fontRoot = Join-Path $Root '.claude\skills\ppt-master\assets\fonts'
-$fontDirs = @('Pretendard-TTF', 'SpaceGrotesk', 'IBMPlexMono')
+$fontDirs = @('Pretendard-TTF', 'IBMPlexMono')
+if ($WithSpaceGrotesk) {
+    $fontDirs += 'SpaceGrotesk'
+} else {
+    Write-Host '  Space Grotesk not installed (can clash with Adobe Fonts); PPTX export embeds it from assets\fonts. Use -WithSpaceGrotesk to install.' -ForegroundColor DarkGray
+}
 $userFonts = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
 $regPath = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
 New-Item -ItemType Directory -Force $userFonts | Out-Null

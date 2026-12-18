@@ -5,7 +5,7 @@ AI에게 자료를 주면 **Team WhyNot 디자인 가이드라인이 적용된, 
 | 들어 있는 것 | 내용 |
 |---|---|
 | 팀 브랜드 | 색(Obsidian · Basalt · Signal · Limestone · Mineral), 로고, 문체 규칙 — [`templates/brands/whynot/`](.claude/skills/ppt-master/templates/brands/whynot/templates/design_spec.md) |
-| 서체 3종 | Pretendard · Space Grotesk · IBM Plex Mono (모두 SIL OFL), 설치 스크립트가 자동 설치, PPTX에 자동 내장 |
+| 서체 3종 | Pretendard · Space Grotesk · IBM Plex Mono (모두 SIL OFL), 설치 스크립트가 Pretendard · IBM Plex Mono 자동 설치, PPTX에는 3종 모두 자동 내장 |
 | 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경, 손으로 넣을 원본 아이콘 묶음(SVG·PNG × 3색) |
 | 기본 동작 | 이 저장소에서 PPT를 만들면 별도 지시 없이 Team WhyNot 브랜드가 적용됩니다 ([CLAUDE.md](CLAUDE.md)) |
 
@@ -49,7 +49,7 @@ cd whynot-slide-master
 bash setup_whynot.sh
 ```
 
-스크립트가 파이썬 가상환경(`.venv`)과 패키지, 서체 3종(현재 사용자 계정에만, 관리자 권한 불필요)을 설치하고 환경 점검까지 합니다. 마지막에 `[preflight] PASS`가 나오면 끝입니다. PowerPoint가 켜져 있었다면 한 번 껐다 켜세요.
+스크립트가 파이썬 가상환경(`.venv`)과 패키지, 서체(현재 사용자 계정에만, 관리자 권한 불필요)를 설치하고 환경 점검까지 합니다. Space Grotesk는 PC에 설치하면 Adobe 서체와 충돌할 수 있어 기본으로는 설치하지 않습니다. 설치하지 않아도 PPTX에는 자동으로 들어갑니다. 따로 설치하려면 `-WithSpaceGrotesk`(Mac은 `--with-space-grotesk`)를 붙여 실행하세요. 마지막에 `[preflight] PASS`가 나오면 끝입니다. PowerPoint가 켜져 있었다면 한 번 껐다 켜세요.
 
 ### 2. PPT 만들기
 
