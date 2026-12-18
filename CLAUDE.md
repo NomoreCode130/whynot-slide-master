@@ -66,6 +66,7 @@ re-architectable source. Do not load either full owner before that answer.
 
 ## Required Conventions
 
+- **Korean deck copy (team standing rule)** — every Korean deck's visible slide text and speaker notes follow [`korean-ppt-writing/SKILL.md`](.claude/skills/korean-ppt-writing/SKILL.md): read it before writing or revising slide copy, and run its §6 checklist before export. A brand or deck-specific rule that conflicts wins over it.
 - **Repo-wide style rules** — when editing prompt files under [`.claude/skills/ppt-master/references/`](.claude/skills/ppt-master/references/), Python under [`.claude/skills/ppt-master/scripts/`](.claude/skills/ppt-master/scripts/), or any other code/prose in the repo, follow the matching style rule in [`docs/rules/`](docs/rules/).
 - **Markdown language consistency** — Markdown files under `.claude/skills/ppt-master/workflows/`, `.claude/skills/ppt-master/references/`, and `docs/`: new files mirror the language of their siblings; do not mix English scaffolding with Chinese paragraphs (or vice versa) inside one file. Chat replies are unaffected.
 

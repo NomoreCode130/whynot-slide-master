@@ -14,6 +14,9 @@
 >   If `.venv` is missing, ask the user to run `setup_whynot.ps1` /
 >   `setup_whynot.sh` once.
 > - Decks shared outside the team name people by role, not by name.
+> - Korean slide copy and speaker notes follow
+>   `.claude/skills/korean-ppt-writing/SKILL.md` (no sentence endings on
+>   slides, conclusion titles, notes carry the full sentences).
 > - Skills: Antigravity discovers `.agents/skills/` (a copy of the generated
 >   `.codex/skills/` stubs); the canonical skill content is `.claude/skills/`.
 >   After re-running `sync_codex_stubs.py`, copy `.codex/skills/` to

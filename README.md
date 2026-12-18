@@ -6,6 +6,7 @@ AI에게 자료를 주면 **Team WhyNot 디자인 가이드라인이 적용된, 
 |---|---|
 | 팀 브랜드 | 색(Obsidian · Basalt · Signal · Limestone · Mineral), 로고, 문체 규칙 — [`templates/brands/whynot/`](.claude/skills/ppt-master/templates/brands/whynot/templates/design_spec.md) |
 | 서체 3종 | Pretendard · Space Grotesk · IBM Plex Mono (모두 SIL OFL), 설치 스크립트가 Pretendard · IBM Plex Mono 자동 설치, PPTX에는 3종 모두 자동 내장 |
+| 한국어 문구 규칙 | 화면은 어미 없는 개조식과 결론형 제목, 긴 설명은 발표자 노트로 — [`korean-ppt-writing`](.claude/skills/korean-ppt-writing/SKILL.md) |
 | 팀 아이콘·그래픽 | 아이콘 36종(+같은 스타일 보완 20종), 시그니처 그래픽 6종 × 3배경, 손으로 넣을 원본 아이콘 묶음(SVG·PNG × 3색) |
 | 기본 동작 | 이 저장소에서 PPT를 만들면 별도 지시 없이 Team WhyNot 브랜드가 적용됩니다 ([CLAUDE.md](CLAUDE.md)) |
 
